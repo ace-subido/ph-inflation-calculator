@@ -1,3 +1,5 @@
+@use "../utils/variables" as *;
+
 html {
   font-family: $base-font-family;
 }

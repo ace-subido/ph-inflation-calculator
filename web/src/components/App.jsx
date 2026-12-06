@@ -1,5 +1,3 @@
-import React from "react"
-
 import Calculator from "./Calculator"
 import Notes from "./Notes"
 import Header from "./Header"

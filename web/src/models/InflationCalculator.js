@@ -1,40 +1,20 @@
-import * as _ from "lodash"
-import * as InflationData from "../data/inflation.json"
+import inflationData from "../data/inflation.json"
 
 class InflationCalculator {
-  constructor(props) {
-    this.props = _.merge(
-      props,
-      { baseAmount: Number(props.baseAmount) },
-    )
+  constructor({ baseAmount, baseYear, indexYear }) {
+    this.baseAmount = Number(baseAmount)
+    this.baseYear = baseYear
+    this.indexYear = indexYear
   }
 
   calculate() {
-    this.indexAmount = _.round(this.calculateIndexAmount(), 2)
-    this.percentageIncrease = _.round(
-      -this.calculatePercentageIncrease(),
-      3
-    )
-  }
+    // Each rate compares its year's average prices with the previous year's.
+    const factor = inflationData.data
+      .filter(({ year }) => year > this.baseYear && year <= this.indexYear)
+      .reduce((total, { value }) => total * (1 + value / 100), 1)
 
-  calculateIndexAmount() {
-    var indexAmount = this.props.baseAmount
-
-    let filteredYears = InflationData.data.filter((inflationPoint) => {
-      return inflationPoint.year >= this.props.baseYear &&
-        inflationPoint.year <= this.props.indexYear
-    })
-
-    filteredYears.forEach((inflationPoint) => {
-      indexAmount = indexAmount + (indexAmount * (inflationPoint.value / 100))
-    })
-
-    return indexAmount
-  }
-
-  calculatePercentageIncrease() {
-    let difference = this.props.baseAmount - this.indexAmount
-    return (difference / this.props.baseAmount) * 100.0
+    this.indexAmount = Number((this.baseAmount * factor).toFixed(2))
+    this.percentageIncrease = Number(((factor - 1) * 100).toFixed(2))
   }
 }
 

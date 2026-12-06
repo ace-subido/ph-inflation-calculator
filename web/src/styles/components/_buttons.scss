@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "../utils/variables" as *;
+
 .btn {
   border: 1px solid $primary-color;
   background-color: $primary-color;
@@ -15,7 +18,7 @@
   transition: 100ms ease-in-out;
 
   &:hover {
-    background-color: darken($primary-color, 2);
+    background-color: color.adjust($primary-color, $lightness: -2%, $space: hsl);
     color: #fff;
     text-decoration: none;
   }
@@ -26,8 +29,8 @@
       background-color: $fb-color;
 
       &:hover {
-        border: 1px solid darken($fb-color, 5);
-        background-color: darken($fb-color, 5);
+        border: 1px solid color.adjust($fb-color, $lightness: -5%, $space: hsl);
+        background-color: color.adjust($fb-color, $lightness: -5%, $space: hsl);
       }
     }
 
@@ -36,8 +39,8 @@
       background-color: $twitter-color;
 
       &:hover {
-        border: 1px solid darken($twitter-color, 5);
-        background-color: darken($twitter-color, 5);
+        border: 1px solid color.adjust($twitter-color, $lightness: -5%, $space: hsl);
+        background-color: color.adjust($twitter-color, $lightness: -5%, $space: hsl);
       }
     }
   }

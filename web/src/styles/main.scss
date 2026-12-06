@@ -1,15 +1,11 @@
-@import "~sanitize.css";
+@use "base/typography";
+@use "base/reset";
 
-@import "utils/variables";
+@use "layout/grid";
+@use "layout/header";
+@use "layout/footer";
 
-@import "base/typography";
-@import "base/reset";
-
-@import "layout/grid";
-@import "layout/header";
-@import "layout/footer";
-
-@import "components/buttons";
-@import "components/calculator";
-@import "components/forms";
-@import "components/notes";
+@use "components/buttons";
+@use "components/calculator";
+@use "components/forms";
+@use "components/notes";

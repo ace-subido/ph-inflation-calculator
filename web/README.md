@@ -1,20 +1,14 @@
-# Philippine Inflation Calculator
+# Web app
 
-An inflation calculator for the Philippines. [1960 - 2012 Data is from International Monetary Fund, International Financial Statistics](https://www.indexmundi.com/facts/philippines/inflation). [2012 - 2020 Data is from BSP](http://www.bsp.gov.ph/statistics/spei_new/tab34_inf.htm).
+The calculator uses React and Vite. Run these commands from `web/` with Node.js 24.15 or later on the Node 24 LTS line, or Node.js 26 or later. If you use nvm, `nvm install` selects the Node 24 line.
 
-In an effort to learn ES6, Jest and React, a Philippine Inflation Calculator.
+```sh
+npm ci
+npm start
+npm test
+npm run build
+```
 
-Uses `create-react-app`
+Use `npm run preview` to preview the production build. To publish to the existing GitHub Pages project site, run `npm run build` followed by `npm run deploy`.
 
-1. `yarn install`
-2. `yarn start`
-3. It'll automatically pop-up a browser pointing to `localhost:3000`
-
-### Tests
-
-Uses jest: `yarn test`
-
-### Deploying
-
-Uses `gh-pages`: `yarn build && yarn deploy`
-
+See the [project README](../README.md) for the BSP data sources and update instructions.

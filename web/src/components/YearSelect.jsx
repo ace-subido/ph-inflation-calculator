@@ -1,17 +1,8 @@
-import React from "react";
-import PropTypes from "prop-types";
-
-const propTypes = {
-  inflationPoints: PropTypes.array,
-  changeEventHandler: PropTypes.func,
-  name: PropTypes.string,
-  defaultValue: PropTypes.number,
-}
-
 const YearSelect = ({
   name,
   inflationPoints,
-  defaultValue,
+  label,
+  value,
   changeEventHandler
 }) => {
   const options = inflationPoints.map((inflationPoint) => {
@@ -25,14 +16,13 @@ const YearSelect = ({
   return(
     <select
       name={name}
-      value={defaultValue}
+      aria-label={label}
+      value={value}
       onChange={changeEventHandler}
     >
       {options}
     </select>
   )
 }
-
-YearSelect.propTypes = propTypes
 
 export default YearSelect;
