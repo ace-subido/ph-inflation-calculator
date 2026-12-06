@@ -18,7 +18,7 @@ const percentageFormat = new Intl.NumberFormat("en-PH", {
 
 class Calculator extends Component {
   state = {
-    baseAmount: 0,
+    baseAmount: "",
     baseYear: 1970,
     comparisonYear: latestYear,
   }
@@ -36,7 +36,7 @@ class Calculator extends Component {
       return
     }
 
-    this.setState({ [name]: number })
+    this.setState({ [name]: name === "baseAmount" ? value : number })
   }
 
   render() {
@@ -71,6 +71,7 @@ class Calculator extends Component {
                 name="baseAmount"
                 min="0"
                 step="any"
+                placeholder="0"
                 value={baseAmount}
                 onChange={this.handleInputChange}
               />

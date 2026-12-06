@@ -33,6 +33,32 @@ it("offers complete BSP years through 2025 and defaults to the latest year", () 
   )
 })
 
+it("lets the user type an amount from an empty field and clear it again", () => {
+  const amount = container.querySelector('[name="baseAmount"]')
+  const baseYear = container.querySelector('[name="baseYear"]')
+  const result = container.querySelector(".CalculatorResult strong")
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set
+
+  expect(amount.value).toBe("")
+  expect(amount.placeholder).toBe("0")
+
+  act(() => {
+    baseYear.value = "2024"
+    baseYear.dispatchEvent(new Event("change", { bubbles: true }))
+    setValue.call(amount, "1234.50")
+    amount.dispatchEvent(new Event("input", { bubbles: true }))
+  })
+  expect(amount.value).toBe("1234.50")
+  expect(result.textContent).toBe("₱1,255.49")
+
+  act(() => {
+    setValue.call(amount, "")
+    amount.dispatchEvent(new Event("input", { bubbles: true }))
+  })
+  expect(amount.value).toBe("")
+  expect(result.textContent).toBe("₱0.00")
+})
+
 it("keeps the comparison year valid when the base year moves forward", () => {
   const baseYear = container.querySelector('[name="baseYear"]')
   const comparisonYear = container.querySelector('[name="comparisonYear"]')
