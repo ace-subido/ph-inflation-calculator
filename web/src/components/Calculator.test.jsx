@@ -76,3 +76,42 @@ it("keeps the comparison year valid when the base year moves forward", () => {
   expect(comparisonYear.value).toBe("2025")
   expect(container.querySelector(".CalculatorResult").textContent).toContain("0.00%")
 })
+
+it("keeps the same result for matching years after moving both years back and forward", () => {
+  const baseYear = container.querySelector('[name="baseYear"]')
+  const comparisonYear = container.querySelector('[name="comparisonYear"]')
+  const amount = container.querySelector('[name="baseAmount"]')
+  const result = container.querySelector(".CalculatorResult")
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set
+  const changeYear = (select, year) => {
+    select.value = year
+    select.dispatchEvent(new Event("change", { bubbles: true }))
+  }
+
+  act(() => {
+    changeYear(baseYear, "2019")
+    setValue.call(amount, "500")
+    amount.dispatchEvent(new Event("input", { bubbles: true }))
+    changeYear(comparisonYear, "2019")
+  })
+  expect(result.textContent).toContain("₱500.00")
+  expect(result.textContent).toContain("0.00%")
+  const initialResult = result.textContent
+
+  act(() => {
+    changeYear(baseYear, "2018")
+  })
+  expect(comparisonYear.value).toBe("2019")
+
+  act(() => {
+    changeYear(comparisonYear, "2018")
+  })
+  expect(result.textContent).toContain("₱500.00")
+  expect(result.textContent).toContain("0.00%")
+
+  act(() => {
+    changeYear(baseYear, "2019")
+  })
+  expect(comparisonYear.value).toBe("2019")
+  expect(result.textContent).toBe(initialResult)
+})
